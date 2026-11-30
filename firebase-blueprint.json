@@ -1,0 +1,344 @@
+{
+  "entities": {
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Private account metadata and PII for an authenticated user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["creator", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "role", "createdAt", "updatedAt"]
+    },
+    "CreatorProfile": {
+      "title": "CreatorProfile",
+      "description": "Public creator profile without PII.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "username": { "type": "string" },
+        "displayName": { "type": "string" },
+        "bio": { "type": "string" },
+        "photoUrl": { "type": "string" },
+        "followersCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "totalViews": { "type": "integer" },
+        "totalLikes": { "type": "integer" },
+        "verified": { "type": "boolean" },
+        "banned": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "username", "displayName", "followersCount", "followingCount", "totalViews", "totalLikes", "verified", "banned", "createdAt", "updatedAt"]
+    },
+    "ShortVideo": {
+      "title": "ShortVideo",
+      "description": "Short-form vertical video post metadata and engagement metrics.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorUsername": { "type": "string" },
+        "creatorDisplayName": { "type": "string" },
+        "creatorPhotoUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "topic": { "type": "string" },
+        "hashtags": { "type": "array" },
+        "videoUrl": { "type": "string" },
+        "thumbnailUrl": { "type": "string" },
+        "durationSec": { "type": "integer" },
+        "viewsCount": { "type": "integer" },
+        "likesCount": { "type": "integer" },
+        "commentsCount": { "type": "integer" },
+        "sharesCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["active", "removed"] },
+        "featured": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorUsername", "creatorDisplayName", "caption", "topic", "hashtags", "videoUrl", "durationSec", "viewsCount", "likesCount", "commentsCount", "sharesCount", "status", "featured", "createdAt", "updatedAt"]
+    },
+    "VideoLike": {
+      "title": "VideoLike",
+      "description": "User like record for a short video.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "videoId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "videoId", "createdAt"]
+    },
+    "VideoComment": {
+      "title": "VideoComment",
+      "description": "Comment on a short video.",
+      "type": "object",
+      "properties": {
+        "videoId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhotoUrl": { "type": "string" },
+        "text": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["videoId", "authorId", "authorName", "text", "createdAt"]
+    },
+    "FollowerRecord": {
+      "title": "FollowerRecord",
+      "description": "Follower edge under a creator.",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "creatorId": { "type": "string" },
+        "followerName": { "type": "string" },
+        "followerPhotoUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "creatorId", "createdAt"]
+    },
+    "FollowingRecord": {
+      "title": "FollowingRecord",
+      "description": "Following edge under the signed-in user.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "createdAt"]
+    },
+    "AppNotification": {
+      "title": "AppNotification",
+      "description": "Activity notification for likes, comments, followers, or admin actions.",
+      "type": "object",
+      "properties": {
+        "recipientId": { "type": "string" },
+        "actorId": { "type": "string" },
+        "actorName": { "type": "string" },
+        "actorPhotoUrl": { "type": "string" },
+        "type": { "type": "string", "enum": ["like", "comment", "follow", "admin"] },
+        "videoId": { "type": "string" },
+        "message": { "type": "string" },
+        "read": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["recipientId", "actorId", "actorName", "type", "message", "read", "createdAt"]
+    },
+    "ContentReport": {
+      "title": "ContentReport",
+      "description": "User-submitted report for admin moderation.",
+      "type": "object",
+      "properties": {
+        "reporterId": { "type": "string" },
+        "reporterName": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["video", "creator"] },
+        "targetId": { "type": "string" },
+        "targetTitle": { "type": "string" },
+        "reason": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "resolved", "dismissed"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["reporterId", "reporterName", "targetType", "targetId", "targetTitle", "reason", "status", "createdAt", "updatedAt"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Trusted admin UID registry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "VideoPromotion": {
+      "title": "VideoPromotion",
+      "description": "Paid Boost Video promotion request and delivery tracking.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "videoId": { "type": "string" },
+        "videoCaption": { "type": "string" },
+        "packageName": { "type": "string" },
+        "targetBudgetInr": { "type": "integer" },
+        "targetImpressions": { "type": "integer" },
+        "deliveredImpressions": { "type": "integer" },
+        "status": { "type": "string", "enum": ["pending_payment", "pending_review", "active", "completed", "rejected"] },
+        "paymentStatus": { "type": "string", "enum": ["demo_pending", "pending_gateway", "verified", "failed"] },
+        "transactionId": { "type": "string" },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorName", "videoId", "videoCaption", "packageName", "targetBudgetInr", "targetImpressions", "deliveredImpressions", "status", "paymentStatus", "transactionId", "createdAt", "updatedAt"]
+    },
+    "MembershipSubscription": {
+      "title": "MembershipSubscription",
+      "description": "User premium membership subscription state.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "planId": { "type": "string", "enum": ["free", "creator_plus", "pro_studio"] },
+        "planName": { "type": "string" },
+        "monthlyPriceInr": { "type": "integer" },
+        "status": { "type": "string", "enum": ["inactive", "pending_verification", "active", "cancelled"] },
+        "paymentStatus": { "type": "string", "enum": ["none", "demo_pending", "pending_gateway", "verified"] },
+        "transactionId": { "type": "string" },
+        "adFreeEnabled": { "type": "boolean" },
+        "analyticsProEnabled": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "planId", "planName", "monthlyPriceInr", "status", "paymentStatus", "adFreeEnabled", "analyticsProEnabled", "createdAt", "updatedAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Payment integration transaction record and status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "purpose": { "type": "string", "enum": ["video_promotion", "premium_membership"] },
+        "referenceId": { "type": "string" },
+        "amountInr": { "type": "integer" },
+        "currency": { "type": "string" },
+        "gatewayMode": { "type": "string", "enum": ["demo_pending", "razorpay_pending", "play_billing_pending"] },
+        "paymentStatus": { "type": "string", "enum": ["pending_integration", "demo_recorded", "verified", "failed", "refunded"] },
+        "gatewayReference": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userName", "purpose", "referenceId", "amountInr", "currency", "gatewayMode", "paymentStatus", "createdAt", "updatedAt"]
+    },
+    "RewardClaim": {
+      "title": "RewardClaim",
+      "description": "Creator reward eligibility evaluation and payout claim.",
+      "type": "object",
+      "properties": {
+        "creatorId": { "type": "string" },
+        "creatorName": { "type": "string" },
+        "eligibleViews": { "type": "integer" },
+        "eligibleLikes": { "type": "integer" },
+        "estimatedRewardInr": { "type": "integer" },
+        "eligibilityTier": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending_review", "approved", "paid_demo", "rejected"] },
+        "fraudCheckStatus": { "type": "string", "enum": ["passed", "flagged", "under_review"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["creatorId", "creatorName", "eligibleViews", "eligibleLikes", "estimatedRewardInr", "eligibilityTier", "status", "fraudCheckStatus", "createdAt", "updatedAt"]
+    },
+    "BrandInquiry": {
+      "title": "BrandInquiry",
+      "description": "Brand advertising partnership inquiry record.",
+      "type": "object",
+      "properties": {
+        "submitterId": { "type": "string" },
+        "brandName": { "type": "string" },
+        "contactEmail": { "type": "string" },
+        "campaignGoal": { "type": "string" },
+        "budgetRange": { "type": "string" },
+        "brief": { "type": "string" },
+        "status": { "type": "string", "enum": ["submitted", "in_discussion", "approved", "declined"] },
+        "adminNote": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["submitterId", "brandName", "contactEmail", "campaignGoal", "budgetRange", "brief", "status", "createdAt", "updatedAt"]
+    },
+    "MonetizationConfig": {
+      "title": "MonetizationConfig",
+      "description": "Owner AdMob, gateway integration status, and creator reward configuration.",
+      "type": "object",
+      "properties": {
+        "configId": { "type": "string" },
+        "admobConnected": { "type": "boolean" },
+        "admobAppId": { "type": "string" },
+        "bannerAdUnitId": { "type": "string" },
+        "interstitialAdUnitId": { "type": "string" },
+        "rewardedAdUnitId": { "type": "string" },
+        "adsEnabled": { "type": "boolean" },
+        "feedAdFrequency": { "type": "integer" },
+        "paymentGatewayMode": { "type": "string" },
+        "paymentConnected": { "type": "boolean" },
+        "minRewardViewsThreshold": { "type": "integer" },
+        "estimatedRpmInr": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["configId", "admobConnected", "adsEnabled", "feedAdFrequency", "paymentGatewayMode", "paymentConnected", "minRewardViewsThreshold", "estimatedRpmInr", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/PrivateUser" },
+      "description": "Private user account records containing PII."
+    },
+    "/users/{userId}/notifications/{notificationId}": {
+      "schema": { "$ref": "#/entities/AppNotification" },
+      "description": "Per-user activity notifications."
+    },
+    "/users/{userId}/following/{creatorId}": {
+      "schema": { "$ref": "#/entities/FollowingRecord" },
+      "description": "Creators followed by the user."
+    },
+    "/creators/{userId}": {
+      "schema": { "$ref": "#/entities/CreatorProfile" },
+      "description": "Public creator profiles without PII."
+    },
+    "/creators/{creatorId}/followers/{followerId}": {
+      "schema": { "$ref": "#/entities/FollowerRecord" },
+      "description": "Followers of a creator."
+    },
+    "/videos/{videoId}": {
+      "schema": { "$ref": "#/entities/ShortVideo" },
+      "description": "Short video posts and engagement counters."
+    },
+    "/videos/{videoId}/likes/{userId}": {
+      "schema": { "$ref": "#/entities/VideoLike" },
+      "description": "Per-user video likes."
+    },
+    "/videos/{videoId}/comments/{commentId}": {
+      "schema": { "$ref": "#/entities/VideoComment" },
+      "description": "Comments on a short video."
+    },
+    "/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ContentReport" },
+      "description": "Reported videos or creators for admin moderation."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Admin role documents."
+    },
+    "/promotions/{promotionId}": {
+      "schema": { "$ref": "#/entities/VideoPromotion" },
+      "description": "Boost Video promotion requests and statuses."
+    },
+    "/memberships/{userId}": {
+      "schema": { "$ref": "#/entities/MembershipSubscription" },
+      "description": "Premium membership subscriptions per user."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Payment integration transaction records."
+    },
+    "/reward_claims/{claimId}": {
+      "schema": { "$ref": "#/entities/RewardClaim" },
+      "description": "Creator reward payout requests and fraud check statuses."
+    },
+    "/brand_inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/BrandInquiry" },
+      "description": "Brand advertising partnership inquiries."
+    },
+    "/monetization_config/{configId}": {
+      "schema": { "$ref": "#/entities/MonetizationConfig" },
+      "description": "Global AdMob, gateway, and reward settings managed by owner."
+    }
+  }
+}

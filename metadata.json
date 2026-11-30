@@ -1,0 +1,6 @@
+{
+  "name": "India Short Video App",
+  "description": "A modern dark-themed short-video social media app for uploading, watching, discovering, and analyzing creator videos.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

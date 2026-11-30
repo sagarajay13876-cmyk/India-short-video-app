@@ -1,0 +1,14 @@
+<resources>
+    <string name="app_name">India Short Video App</string>
+    <string name="tagline">Create. Share. Shine across India.</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="nav_feed">Feed</string>
+    <string name="nav_trending">Trending</string>
+    <string name="nav_upload">Create</string>
+    <string name="nav_analytics">Analytics</string>
+    <string name="nav_profile">Profile</string>
+    <string name="empty_feed_title">Your Stage Awaits</string>
+    <string name="empty_feed_subtitle">Be the first creator to upload a short video and spark the trending chart.</string>
+    <string name="upload_cta">Upload Short Video</string>
+    <string name="admin_panel_title">Admin Moderation</string>
+</resources>
